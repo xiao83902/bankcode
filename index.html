@@ -237,13 +237,67 @@
         .toast.show { transform: translate(-50%, 0); opacity: 1; }
         .toast svg { width: 16px; height: 16px; color: var(--success); }
 
+        /* ---- 裝飾 ---- */
+        :root { --blob-1: rgba(47,111,222,.16); --blob-2: rgba(20,184,166,.13); --blob-3: rgba(245,158,11,.10); --dot: rgba(29,36,51,.07); --av-s: 62%; --av-l-bg: 94%; --av-l-fg: 36%; }
+        :root[data-theme="dark"] { --blob-1: rgba(91,147,240,.16); --blob-2: rgba(45,212,191,.10); --blob-3: rgba(251,191,36,.06); --dot: rgba(255,255,255,.05); --av-s: 40%; --av-l-bg: 22%; --av-l-fg: 76%; }
+        @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --blob-1: rgba(91,147,240,.16); --blob-2: rgba(45,212,191,.10); --blob-3: rgba(251,191,36,.06); --dot: rgba(255,255,255,.05); --av-s: 40%; --av-l-bg: 22%; --av-l-fg: 76%; } }
+        .deco { position: fixed; inset: 0 0 auto 0; height: 560px; pointer-events: none; z-index: -1; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+        .deco::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+            background-size: 22px 22px;
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+            mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+        }
+        .deco i { position: absolute; border-radius: 50%; filter: blur(60px); animation: drift 22s ease-in-out infinite alternate; }
+        .deco i:nth-child(1) { width: 520px; height: 380px; left: calc(50% - 620px); top: -160px; background: var(--blob-1); }
+        .deco i:nth-child(2) { width: 460px; height: 340px; left: calc(50% + 120px); top: -120px; background: var(--blob-2); animation-delay: -8s; }
+        .deco i:nth-child(3) { width: 360px; height: 260px; left: calc(50% - 80px); top: 140px; background: var(--blob-3); animation-delay: -14s; }
+        @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(40px, 30px) scale(1.08); } }
+        .search-area { background: transparent; transition: background .2s; }
+        .search-area.stuck { background: linear-gradient(color-mix(in srgb, var(--bg) 90%, transparent) 78%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+        .brand h1 { background: linear-gradient(90deg, var(--text) 30%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        .av {
+            --h: 210; flex-shrink: 0; display: grid; place-items: center;
+            width: 40px; height: 40px; border-radius: 12px; font-size: .8rem; font-weight: 700; letter-spacing: -.02em;
+            background: hsl(var(--h) var(--av-s) var(--av-l-bg)); color: hsl(var(--h) var(--av-s) var(--av-l-fg));
+            border: 1px solid hsl(var(--h) var(--av-s) var(--av-l-fg) / .14);
+        }
+        .row { grid-template-columns: auto 1fr auto; }
+        .row .av { grid-row: span 1; }
+        .list { position: relative; }
+        .row:hover .av, .row.active .av { transform: scale(1.06); }
+        .av { transition: transform .2s; }
+
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .stat { position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+        .stat::after { content: ''; position: absolute; right: -30px; bottom: -40px; width: 110px; height: 110px; border-radius: 50%; background: hsl(var(--h) 80% 60% / .09); }
+        .stat .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: hsl(var(--h) var(--av-s) var(--av-l-bg)); color: hsl(var(--h) var(--av-s) var(--av-l-fg)); flex-shrink: 0; }
+        .stat .ic svg { width: 20px; height: 20px; }
+        .stat b { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+        .stat span { font-size: .8rem; color: var(--text-3); }
+        .example { display: flex; align-items: center; gap: 12px; }
+        .example .av { width: 34px; height: 34px; border-radius: 10px; font-size: .74rem; }
+        .dir .av { width: 28px; height: 28px; border-radius: 8px; font-size: .66rem; }
+        .card h2::before { content: ''; width: 4px; height: 14px; border-radius: 2px; background: linear-gradient(var(--accent), #14b8a6); margin-right: 8px; display: inline-block; }
+        .card h2 { justify-content: flex-start; }
+        .card h2 small { margin-left: auto; }
+
         @media (max-width: 640px) {
+            .deco { height: 420px; }
+            .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+            .stat { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+            .stat b { font-size: 1.05rem; }
+            .row { grid-template-columns: auto 1fr; }
+            .row .codes { grid-column: 1 / -1; }
+            .example .av { display: none; }
             .wrap { padding: 0 14px; }
             .topbar { padding-top: 18px; }
             .brand p { display: none; }
             .search input { font-size: 1rem; padding: 15px 10px; }
             .search kbd { display: none; }
-            .row { grid-template-columns: 1fr; padding: 13px 14px; gap: 8px; }
+            .row { padding: 13px 14px; gap: 8px 12px; }
             .codes { justify-content: space-between; }
             .code-btn { flex: 1; justify-content: center; }
             .status .hint { display: none; }
@@ -256,6 +310,7 @@
     </style>
 </head>
 <body>
+    <div class="deco" aria-hidden="true"><i></i><i></i><i></i></div>
     <header class="topbar">
         <div class="wrap">
             <div class="brand">
@@ -5613,17 +5668,32 @@ function highlightParts(text, query) {
         ['永豐', '807'], ['郵局', '700'],
     ];
     const EXAMPLES = [
-        ['羅東一銀', '簡稱＋地區，順序可互換'],
-        ['合庫 板橋', '可用空白分隔多個關鍵字'],
-        ['0072610', '輸入 7 碼代碼反查分行'],
-        ['007', '輸入 3 碼列出該行所有分行'],
-        ['五結農會二結', '農漁會可省略鄉、鎮、分部'],
-        ['新竹科學園區', '查某地區的所有銀行'],
+        ['羅東一銀', '簡稱＋地區，順序可互換', '簡', 0],
+        ['合庫 板橋', '可用空白分隔多個關鍵字', '詞', 210],
+        ['0072610', '輸入 7 碼代碼反查分行', '7碼', 265],
+        ['007', '輸入 3 碼列出該行所有分行', '3碼', 300],
+        ['五結農會二結', '農漁會可省略鄉、鎮、分部', '農', 140],
+        ['新竹科學園區', '查某地區的所有銀行', '區', 35],
     ];
     const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
     const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 
     const index = buildIndex(BANK_DATA_RAW);
+    // 每家機構固定一個色相與簡稱，讓清單更好辨識
+    const HUE_FIXED = { '004': 152, '005': 28, '006': 210, '007': 0, '008': 345, '009': 265, '012': 190, '013': 140, '017': 220, '700': 120, '808': 160, '812': 300, '822': 10, '807': 35, '806': 230 };
+    function bankHue(r) {
+        if (HUE_FIXED[r.head] !== undefined) return HUE_FIXED[r.head];
+        let h = 0; for (const c of r.key) h = (h * 31 + c.charCodeAt(0)) % 360;
+        return h;
+    }
+    function bankAbbr(b) {
+        const al = BANK_ALIASES[b.head];
+        if (al && !/[農漁]會|信用合作社/.test(b.name)) return al[0].toUpperCase().slice(0, 4) === 'LINE' ? 'LINE' : al[0].slice(0, 2);
+        const n = b.name.replace(/^(台北市|新北市|臺中市|臺南市|高雄市|宜蘭縣|彰化縣|苗栗縣|澎湖縣|金門縣|基隆市|嘉義市|新竹市|日商|美商|法商|德商|英商|荷商|澳商|瑞士商|韓商|印尼商|大陸商|香港商|新加坡商|西班牙商|泰國|菲律賓)/, '');
+        const m = n.match(/^(..)/);
+        return m ? m[1] : n.slice(0, 2);
+    }
+    const avatar = (b, extra = '') => `<span class="av" style="--h:${bankHue(b)}"${extra}>${esc(bankAbbr(b))}</span>`;
     const $ = id => document.getElementById(id);
     const input = $('q'), box = $('searchBox'), resultsEl = $('results'), homeEl = $('home'), chipsEl = $('chips');
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -5697,15 +5767,24 @@ function highlightParts(text, query) {
         const all = [...index.banks.values()];
         const tab = store.get('bank-dir-tab', 0);
         const list = all.filter(groups[tab][1]).sort((a, b) => a.head.localeCompare(b.head) || a.name.localeCompare(b.name, 'zh-Hant'));
+        const ICON_BRANCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>';
+        const ICON_BANK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>';
+        const ICON_BOLT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>';
+        const heads = new Set(all.map(b => b.head)).size;
         homeEl.innerHTML = `
+            <section class="stats">
+                <div class="stat" style="--h:210"><div class="ic">${ICON_BRANCH}</div><div><b>${index.records.length.toLocaleString('zh-TW')}</b><span>分行據點</span></div></div>
+                <div class="stat" style="--h:160"><div class="ic">${ICON_BANK}</div><div><b>${all.length}</b><span>金融機構</span></div></div>
+                <div class="stat" style="--h:35"><div class="ic">${ICON_BOLT}</div><div><b>離線</b><span>免網路即可查</span></div></div>
+            </section>
             <section class="card">
                 <h2>搜尋範例 <small>點選試試看</small></h2>
-                <div class="examples">${EXAMPLES.map(([q, d]) => `<button class="example" data-q="${esc(q)}"><b>${esc(q)}</b><span>${esc(d)}</span></button>`).join('')}</div>
+                <div class="examples">${EXAMPLES.map(([q, d, ic, h]) => `<button class="example" data-q="${esc(q)}"><span class="av" style="--h:${h}">${ic}</span><div><b>${esc(q)}</b><span>${esc(d)}</span></div></button>`).join('')}</div>
             </section>
             <section class="card">
                 <h2>金融機構代碼一覽 <small>${list.length} 家</small></h2>
                 <div class="dir-tabs">${groups.map(([n], i) => `<button class="chip ${i === tab ? 'active' : ''}" data-tab="${i}">${n}</button>`).join('')}</div>
-                <div class="dir">${list.map(b => `<button data-q="${esc(b.name)}" title="${esc(b.name)}（${b.count} 個據點）"><code>${b.head}</code><span>${esc(shortName(b.name))}</span></button>`).join('')}</div>
+                <div class="dir">${list.map(b => `<button data-q="${esc(b.name)}" title="${esc(b.name)}（${b.count} 個據點）">${avatar(b)}<code>${b.head}</code><span>${esc(shortName(b.name))}</span></button>`).join('')}</div>
             </section>
             <section class="card">
                 <h2>快捷鍵</h2>
@@ -5742,6 +5821,7 @@ function highlightParts(text, query) {
             const branch = r.branch || shortName(r.bank);
             const bankLabel = r.branch ? r.bank : '';
             html += `<div class="row${i === state.active ? ' active' : ''}" role="listitem" data-i="${i}" style="animation-delay:${Math.min(i, 12) * 18}ms">
+                ${avatar(index.banks.get(r.key))}
                 <div class="row-main">
                     <div class="row-title"><span class="branch">${hl(branch, terms)}</span>${bankLabel ? `<span class="bank">${hl(bankLabel, terms)}</span>` : ''}</div>
                     <div class="row-sub">${r.moved ? `<span class="tag">已整併・改至${esc(r.moved)}</span>` : ''}<span class="addr">${it.viaAddr ? hl(r.addr, terms) : esc(r.addr)}</span></div>
@@ -5843,6 +5923,10 @@ function highlightParts(text, query) {
             t.querySelector('.code-btn').click();
         }
     });
+
+    const searchArea = document.querySelector('.search-area');
+    const onScroll = () => searchArea.classList.toggle('stuck', searchArea.getBoundingClientRect().top <= 0 && window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     /* -- 啟動 -- */
     renderHome();
